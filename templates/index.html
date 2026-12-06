@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Campaign Tasks</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    li.done span { text-decoration: line-through; color: #888; }
+    form { display: inline; }
+    ul { list-style: none; padding-left: 0; }
+  </style>
+</head>
+<body>
+  <h1>Campaign Tasks</h1>
+
+  <form method="post" action="/campaigns">
+    <input name="name" placeholder="New campaign name" required>
+    <button>Add campaign</button>
+  </form>
+
+  {% for c in campaigns %}
+  <section>
+    <h2>{{ c.name }}
+      <form method="post" action="/campaigns/{{ c.id }}/delete"><button>Delete campaign</button></form>
+    </h2>
+    <ul>
+      {% for t in c.tasks %}
+      <li class="{{ 'done' if t.done else '' }}">
+        <form method="post" action="/tasks/{{ t.id }}/toggle"><button>{{ '☑' if t.done else '☐' }}</button></form>
+        <span>{{ t.title }}</span>
+        <form method="post" action="/tasks/{{ t.id }}/delete"><button>Delete</button></form>
+      </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="/campaigns/{{ c.id }}/tasks">
+      <input name="title" placeholder="New task" required>
+      <button>Add task</button>
+    </form>
+  </section>
+  {% endfor %}
+</body>
+</html>
